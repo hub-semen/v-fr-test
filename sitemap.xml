@@ -10,12 +10,6 @@
     <loc>https://vodds.fr/comparateur-de-cotes/</loc>
   </url>
   <url>
-    <loc>https://vodds.fr/compte-de-paris-prive/</loc>
-  </url>
-  <url>
-    <loc>https://vodds.fr/paris-sportifs/</loc>
-  </url>
-  <url>
     <loc>https://vodds.fr/paiements/</loc>
   </url>
   <url>
@@ -29,5 +23,8 @@
   </url>
   <url>
     <loc>https://vodds.fr/a-propos/</loc>
+  </url>
+  <url>
+    <loc>https://vodds.fr/comment-utiliser-vodds/</loc>
   </url>
 </urlset>
