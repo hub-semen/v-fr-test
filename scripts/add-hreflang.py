@@ -20,12 +20,14 @@ BET = "https://vodds.bet/"
 
 # fr slug -> (vodds.com path or None, vodds.bet path).
 # None = the page has no vodds.com version: only fr + pt, no x-default.
+# A None vodds.bet path leaves pt out (page not live on vodds.bet yet).
 # Pages left out of the map get their block removed.
 CLUSTERS = {
     "": ("", ""),
     "bookmakers/": ("bookmakers/", "casas-de-apostas/"),
     "comment-utiliser-vodds/": (None, "como-usar-vodds/"),
     "comparateur-de-cotes/": ("odds-scanner/", "comparador-de-odds/"),
+    "paris-sportifs/": ("sports/", None),
     "paiements/": ("payment-policy/", "pagamentos/"),
     "promotions/": ("promotions/", "promocoes/"),
     "contact/": ("contact-us/", "contacto/"),
@@ -48,9 +50,10 @@ def build_block(fr_slug, paths):
             ("en", COM + com_path),
             ("es", COM + "es/" + com_path),
             ("ru", COM + "ru/" + com_path),
-            ("pt", BET + bet_path),
+            ("pt", BET + bet_path if bet_path is not None else None),
             ("x-default", COM + com_path),
         ]
+        alts = [a for a in alts if a[1] is not None]
     lines = [f'<link rel="alternate" hreflang="{lang}" href="{url}">' for lang, url in alts]
     return "\n".join([START, *lines, END]) + "\n"
 
