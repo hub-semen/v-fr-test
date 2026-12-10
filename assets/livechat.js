@@ -1,9 +1,11 @@
-/* CS Live Chat: the Bitrix24 open line used on vodds.com (functions.php, ole777_chat_widget).
+/* CS Live Chat: the Bitrix24 site button used on vodds.com (functions.php, ole777_chat_widget),
+   switched to the French open line (voddscs-fr) instead of the button's default English one.
    Bitrix's own floating button is hidden; the chat is opened from the site's chat button
    through VoddsLiveChat.open(). The loader is fetched once the page has finished loading. */
 (function () {
   var LOADER = 'https://hub.tri-7.com/upload/crm/site_button/loader_3_vasyc5.js';
   var TRIGGER = '.b24-widget-button-openline_livechat';
+  var LINE = { code: 'blIfWFpQ', language: 'fr' };
   var loaded = false;
 
   function load() {
@@ -17,6 +19,18 @@
       'left:12px!important;right:12px!important;top:66px!important;bottom:140px!important;' +
       'width:auto!important;height:auto!important}}';
     document.head.appendChild(style);
+    // The loader creates BX.LiveChatWidget with the English line on this event; this listener
+    // runs first and makes the constructor use the French line.
+    window.addEventListener('onBitrixLiveChatSourceLoaded', function () {
+      var Widget = window.BX && window.BX.LiveChatWidget;
+      if (!Widget || typeof Proxy === 'undefined') return;
+      window.BX.LiveChatWidget = new Proxy(Widget, {
+        construct: function (target, args) {
+          args[0] = Object.assign({}, args[0], LINE);
+          return Reflect.construct(target, args);
+        }
+      });
+    });
     var script = document.createElement('script');
     script.async = true;
     script.src = LOADER + '?' + (Date.now() / 60000 | 0);
